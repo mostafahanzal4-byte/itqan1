@@ -27,10 +27,12 @@ jobs:
       - name: 4. Prepare Web Directory & Capacitor
         run: |
           mkdir -p www
-          cp index.html www/index.html
+          HTML_FILE=$(ls *.html | head -n 1)
+          echo "Using HTML file: $HTML_FILE"
+          cp "$HTML_FILE" www/index.html
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "أكاديمية إتقان" "com.mostafabek.itqan" --web-dir=www
+          npx cap init "Itqan Academy" "com.mostafabek.itqan" --web-dir=www
           npx cap add android
           npx cap sync android
 
